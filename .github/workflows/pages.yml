@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'config.js'
       - 'course.html'
+      - 'admin-upload.html'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
