@@ -22,11 +22,15 @@ drop policy if exists "Students can delete their own responses" on public.studen
 create policy "Students can delete their own responses" on public.student_responses for delete to authenticated using (auth.uid() = user_id);
 
 create or replace function public.set_updated_at()
-returns trigger language plpgsql as $$
-begin new.updated_at = now(); return new; end;
+returns trigger language plpgsql set search_path = '' as $
+begin new.updated_at = pg_catalog.now(); return new; end;
 $$;
 drop trigger if exists student_responses_set_updated_at on public.student_responses;
 create trigger student_responses_set_updated_at before update on public.student_responses for each row execute function public.set_updated_at();
+
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.student_responses to authenticated;
+grant usage, select on sequence public.student_responses_id_seq to authenticated;
 
 -- Public read is needed for course playback; uploads remain administrator-only.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
