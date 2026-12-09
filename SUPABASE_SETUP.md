@@ -1,10 +1,16 @@
-# Supabase setup
-1. Create a Supabase project.
-2. Run supabase/schema.sql in the Supabase SQL Editor.
-3. In Project Settings → API, copy the Project URL and the publishable key (or legacy anon key).
-4. Put those two public values in config.js. Never use the service_role key.
-5. In Authentication → URL Configuration, set the Site URL to the GitHub Pages URL and add that URL to Redirect URLs.
-6. In Authentication → Providers, enable Email. For a class cohort, decide whether email confirmation should be required.
+# Supabase and media setup
 
-# Media
-The original supplied course HTML embeds 219 MP3 files and 12 MP4 files as base64 inside script tags. These must be extracted to a storage bucket and the course's getAsset/playAudio/video code changed to fetch those objects. GitHub Pages is for the app shell, not the 243 MB monolithic HTML. Do not remove the media if you want to preserve the original activities.
+The portal is wired for Supabase Auth and cloud answer persistence. Student answers are stored in `public.student_responses`, protected by Row Level Security, and keyed to each authenticated user.
+
+## One-time Supabase setup
+1. Connect the Supabase project to ChatGPT so the project can be configured directly.
+2. Run `supabase/schema.sql` in the Supabase SQL Editor (this also creates the public-read `headway-media` storage bucket).
+3. Copy the Project URL and publishable/anon key into `config.js`. Never use a `service_role` or secret key in browser code.
+4. Set the Auth Site URL and Redirect URL to the GitHub Pages address.
+5. Enable Email authentication.
+
+## Course media
+The original course contains 231 embedded base64 media objects: 219 MP3 files (`a001.mp3`–`a219.mp3`) and 12 MP4 files (`v001.mp4`–`v012.mp4`). The optimized course build removes the base64 payloads and fetches these objects from the `headway-media` bucket. Uploads should be administrator-only; public read is needed for playback.
+
+## Deployment
+The GitHub Actions workflow deploys the repository root to GitHub Pages on pushes to `main`. In repository Settings → Pages, set the build/deployment source to GitHub Actions.
