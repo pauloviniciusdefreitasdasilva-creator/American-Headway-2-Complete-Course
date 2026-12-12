@@ -302,7 +302,7 @@ body.dark #lesson .nav-row > a.nav-control.next:hover {
 <script src="./config.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="brand">AH / 02</div><div class="context">THIRD EDITION · PRE-INTERMEDIATE</div><div style="display:flex;align-items:center;gap:12px"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Activate dark mode">☾ <span>Dark mode</span></button><a href="#home">Course home</a></div></header>
+<header class="topbar"><div class="brand">AH / 02</div><div class="context">THIRD EDITION · PRE-INTERMEDIATE</div><div style="display:flex;align-items:center;gap:12px"><button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="Activate dark mode">☾ <span>Dark mode</span></button><a href="#home">Course home</a></div></header>
 <div class="layout">
 <aside class="sidebar" id="app-sidebar"><nav id="side-content"></nav></aside>
 <main class="main" id="home-view"></main>
@@ -1429,14 +1429,7 @@ document.querySelectorAll('[data-xp-save]').forEach(updateWordCount);
 })();
 
 </script>
-<script>
-(function(){
- const key='ah2_theme',button=document.getElementById('theme-toggle');if(!button)return;
- function applyTheme(theme){const dark=theme==='dark';document.body.classList.toggle('dark',dark);button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Activate light mode':'Activate dark mode');button.innerHTML=dark?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';}
- let saved='light';try{saved=localStorage.getItem(key)||'light';}catch(e){}applyTheme(saved);
- button.addEventListener('click',function(){const next=document.body.classList.contains('dark')?'light':'dark';applyTheme(next);try{localStorage.setItem(key,next);}catch(e){}});
-})();
-</script>
+
 <style id="dark-controls-accessibility-fix">
 /* Final dark-mode controls: consistent surfaces and readable answer states */
 body.dark .btn,
@@ -1681,4 +1674,7 @@ body.dark .option[aria-disabled="true"]:not(.correct):not(.wrong) {
   -webkit-text-fill-color: #b9c5d5 !important;
 }
 </style>
+
+<link rel="stylesheet" href="./theme.css?v=shared-dark-20261211-01">
+<script src="./theme.js?v=shared-dark-20261211-01"></script>
 </body></html>
