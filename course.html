@@ -1370,4 +1370,140 @@ document.querySelectorAll('[data-xp-save]').forEach(updateWordCount);
  let saved='light';try{saved=localStorage.getItem(key)||'light';}catch(e){}applyTheme(saved);
  button.addEventListener('click',function(){const next=document.body.classList.contains('dark')?'light':'dark';applyTheme(next);try{localStorage.setItem(key,next);}catch(e){}});
 })();
-</script></body></html>
+</script>
+<style id="dark-controls-accessibility-fix">
+/* Final dark-mode controls: consistent surfaces and readable answer states */
+body.dark .btn,
+body.dark a.btn,
+body.dark .theme-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 40px !important;
+  padding: 9px 14px !important;
+  border: 1px solid #526780 !important;
+  border-radius: 10px !important;
+  background: #26374d !important;
+  color: #f4f7fc !important;
+  -webkit-text-fill-color: #f4f7fc !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.16) !important;
+  opacity: 1 !important;
+}
+body.dark .btn:hover,
+body.dark a.btn:hover,
+body.dark .theme-toggle:hover {
+  background: #344b67 !important;
+  border-color: #7891ae !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  transform: translateY(-1px);
+}
+body.dark .btn.primary {
+  background: #315f91 !important;
+  border-color: #527fae !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body.dark .btn.primary:hover {
+  background: #3d73aa !important;
+}
+body.dark .btn.teal {
+  background: #246b65 !important;
+  border-color: #438d84 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body.dark .btn.outline {
+  background: transparent !important;
+  border-color: #62758d !important;
+  color: #e5edf7 !important;
+  -webkit-text-fill-color: #e5edf7 !important;
+  box-shadow: none !important;
+}
+body.dark .btn.outline:hover {
+  background: #26374d !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body.dark button:focus-visible,
+body.dark a.btn:focus-visible {
+  outline: 3px solid #91b9eb !important;
+  outline-offset: 3px !important;
+}
+
+/* Both question systems use separate classes; define their states explicitly. */
+body.dark .option,
+body.dark .xp-option {
+  background: #1b293a !important;
+  border: 1px solid #465b74 !important;
+  border-radius: 9px !important;
+  color: #edf3fb !important;
+  -webkit-text-fill-color: #edf3fb !important;
+  font-weight: 550 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+body.dark .option:hover:not(:disabled),
+body.dark .xp-option:hover:not(:disabled) {
+  background: #293d55 !important;
+  border-color: #7894b5 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body.dark .option:focus-visible,
+body.dark .xp-option:focus-visible {
+  outline: 3px solid #91b9eb !important;
+  outline-offset: 2px !important;
+}
+body.dark .option.correct,
+body.dark .xp-option.xp-correct {
+  background: #174633 !important;
+  border: 1px solid #3e9b69 !important;
+  color: #e1ffec !important;
+  -webkit-text-fill-color: #e1ffec !important;
+  opacity: 1 !important;
+}
+body.dark .option.wrong,
+body.dark .xp-option.xp-wrong {
+  background: #512b30 !important;
+  border: 1px solid #b7656d !important;
+  color: #ffe6e8 !important;
+  -webkit-text-fill-color: #ffe6e8 !important;
+  opacity: 1 !important;
+}
+body.dark .option:disabled:not(.correct):not(.wrong),
+body.dark .xp-option:disabled:not(.xp-correct):not(.xp-wrong) {
+  background: #202c3b !important;
+  border-color: #3b4a5f !important;
+  color: #b9c5d5 !important;
+  -webkit-text-fill-color: #b9c5d5 !important;
+  opacity: 1 !important;
+  cursor: default !important;
+}
+body.dark .feedback.good,
+body.dark .xp-feedback.good {
+  background: #173d2e !important;
+  border: 1px solid #356f52 !important;
+  color: #d9f8e4 !important;
+}
+body.dark .feedback.bad,
+body.dark .xp-feedback.bad {
+  background: #47282d !important;
+  border: 1px solid #805058 !important;
+  color: #ffe0e3 !important;
+}
+body.dark .complete-btn.done {
+  background: #174633 !important;
+  border-color: #3e9b69 !important;
+  color: #e1ffec !important;
+  -webkit-text-fill-color: #e1ffec !important;
+}
+body.dark .audio-dock button {
+  border-radius: 8px;
+}
+</style>
+</body></html>
