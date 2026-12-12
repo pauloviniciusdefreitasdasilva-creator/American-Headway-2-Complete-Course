@@ -1,7 +1,7 @@
 /* Shared visual system for every American Headway 2 page.
    Activated by the shared theme switch through body.dark. */
 :root { color-scheme: light; }
-html:has(body.dark), body.dark { color-scheme: dark; }
+html[data-theme="dark"], body.dark { color-scheme: dark; }
 
 /* Shared dark foundations: student portal, course, and media admin. */
 body.dark {
