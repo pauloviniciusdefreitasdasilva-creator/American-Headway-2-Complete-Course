@@ -695,7 +695,7 @@ async function playVideo(btn,id){
   }catch(e){alert('Não foi possível carregar o vídeo: '+e.message);}
 }
 document.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-action]'); if(!btn) return;
+  const btn=e.target.closest('[data-action]'); if(!btn || btn.getAttribute('aria-disabled')==='true') return;
   const act=btn.dataset.action;
   if(act==='play-audio'){playAudio(btn.dataset.asset,btn.dataset.title||'Course audio');}
   if(act==='play-video'){playVideo(btn,btn.dataset.asset);}
@@ -711,10 +711,10 @@ document.addEventListener('click',e=>{
     if(card.dataset.correct==='yes') return;
     const buttons=[...card.querySelectorAll('.option')];
     if(oi===q.correct){
-      btn.classList.add('correct'); card.dataset.correct='yes'; buttons.forEach(b=>b.disabled=true);
+      btn.classList.add('correct'); card.dataset.correct='yes'; buttons.forEach(b=>b.setAttribute('aria-disabled','true'));
       fb.className='feedback show good'; fb.textContent='Correct! '+q.why;
     }else{
-      btn.classList.add('wrong'); btn.disabled=true;
+      btn.classList.add('wrong'); btn.setAttribute('aria-disabled','true');
       fb.className='feedback show bad'; fb.textContent='Not quite. Try another option. '+q.why;
     }
   }
@@ -1326,13 +1326,14 @@ renderResources = function(){ const r=document.getElementById('resources-view');
 document.addEventListener('click', e=>{
   const choice=e.target.closest('[data-xp-choice]');
   if(choice){
+    if(choice.getAttribute('aria-disabled')==='true') return;
     const card=choice.closest('.xp-q'); if(!card || card.dataset.done==='1') return;
     const buttons=[...card.querySelectorAll('.xp-option')], fb=card.querySelector('.xp-feedback');
     if(choice.dataset.xpCorrect==='1'){
-      choice.classList.add('xp-correct'); buttons.forEach(b=>b.disabled=true); card.dataset.done='1';
+      choice.classList.add('xp-correct'); buttons.forEach(b=>b.setAttribute('aria-disabled','true')); card.dataset.done='1';
       fb.className='xp-feedback show good'; fb.textContent='Correct. '+choice.dataset.xpWhy;
     }else{
-      choice.classList.add('xp-wrong'); choice.disabled=true; fb.className='xp-feedback show bad'; fb.textContent='Not quite. Try another option.';
+      choice.classList.add('xp-wrong'); choice.setAttribute('aria-disabled','true'); fb.className='xp-feedback show bad'; fb.textContent='Not quite. Try another option.';
     }
   }
   const clear=e.target.closest('[data-xp-clear]');
@@ -1567,6 +1568,52 @@ body.dark .nav-row a:last-child:hover {
 @media(max-width:600px) {
   .nav-row { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .nav-row a { width: 100%; }
+}
+
+/* Prevent native disabled-button rendering from washing out answer text. */
+body.dark .option,
+body.dark .xp-option {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.dark .option[aria-disabled="true"],
+body.dark .xp-option[aria-disabled="true"] {
+  opacity: 1 !important;
+  filter: none !important;
+  cursor: default !important;
+}
+body.dark .xp-option.xp-correct,
+body.dark .xp-option.xp-correct:hover,
+body.dark .xp-option.xp-correct:focus,
+body.dark .option.correct,
+body.dark .option.correct:hover,
+body.dark .option.correct:focus {
+  background: #174633 !important;
+  border-color: #3e9b69 !important;
+  color: #e1ffec !important;
+  -webkit-text-fill-color: #e1ffec !important;
+  opacity: 1 !important;
+}
+body.dark .xp-option.xp-wrong,
+body.dark .xp-option.xp-wrong:hover,
+body.dark .xp-option.xp-wrong:focus,
+body.dark .option.wrong,
+body.dark .option.wrong:hover,
+body.dark .option.wrong:focus {
+  background: #512b30 !important;
+  border-color: #b7656d !important;
+  color: #ffe6e8 !important;
+  -webkit-text-fill-color: #ffe6e8 !important;
+  opacity: 1 !important;
+}
+body.dark .xp-option[aria-disabled="true"]:not(.xp-correct):not(.xp-wrong),
+body.dark .option[aria-disabled="true"]:not(.correct):not(.wrong) {
+  background: #202c3b !important;
+  border-color: #3b4a5f !important;
+  color: #b9c5d5 !important;
+  -webkit-text-fill-color: #b9c5d5 !important;
 }
 </style>
 </body></html>
