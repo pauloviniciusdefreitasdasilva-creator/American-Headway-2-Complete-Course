@@ -327,3 +327,234 @@ body.dark button[data-theme-toggle] {
   color: #f4f7fc !important;
   -webkit-text-fill-color: #f4f7fc !important;
 }
+
+
+/* =========================================================
+   Cross-browser responsive layer: Safari/iOS, iPadOS and Chrome
+   ========================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+html, body {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+}
+body { overflow-x: hidden; }
+img, video, iframe { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+button, a, summary, .option, .xp-option {
+  touch-action: manipulation;
+}
+
+/* Keep all interactive controls readable and finger-friendly. */
+input, textarea, select {
+  min-height: 44px;
+  font-size: 16px !important;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+textarea { min-height: 110px; }
+button, .btn, .option, .xp-option, .nav-control {
+  min-height: 44px;
+}
+button:focus-visible, a:focus-visible,
+input:focus-visible, textarea:focus-visible,
+select:focus-visible, summary:focus-visible {
+  outline: 3px solid #80a9d8;
+  outline-offset: 2px;
+}
+
+/* Student portal iframe uses the real visible viewport on mobile browsers. */
+#courseFrame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 110px);
+  min-height: 560px;
+  border: 0;
+  border-radius: 12px;
+  background: #111824;
+}
+@supports (height: 100svh) {
+  #courseFrame {
+    height: calc(100svh - 110px);
+    min-height: min(700px, calc(100svh - 110px));
+  }
+}
+@supports (height: 100dvh) {
+  #courseFrame { height: calc(100dvh - 110px); }
+}
+
+/* Tablet portrait and compact laptop: put unit navigation above lesson content. */
+@media (max-width: 900px) {
+  .layout { display: block !important; }
+  .sidebar {
+    position: relative !important;
+    top: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 10px 12px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--line, #354255) !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .side-label { display: none !important; }
+  .side-link {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 44px !important;
+    padding: 10px 13px !important;
+  }
+  .main { padding: clamp(16px, 3vw, 28px) !important; }
+}
+
+/* iPad/tablet and smaller screens: avoid squeezed two-column tasks. */
+@media (max-width: 820px) {
+  .grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .lesson-top { gap: 12px; }
+  .caption-tools { grid-template-columns: minmax(0,1fr) !important; }
+  .caption-tools .btn { width: 100%; }
+  .audio-dock {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Phone portrait: one-column content, compact spacing and safe-area padding. */
+@media (max-width: 600px) {
+  .main { padding: 14px !important; }
+  .hero { padding: 22px 18px !important; border-radius: 14px !important; }
+  .hero h1 { font-size: clamp(1.8rem, 8vw, 2.5rem) !important; }
+  .grid, .grid.three, .grammar-grid, .resource-grid,
+  .options, .xp-options {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .topbar {
+    padding: 10px 12px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .topbar .context { display: none; }
+  .topbar > div:last-child { gap: 8px !important; }
+  .theme-toggle { min-height: 44px !important; }
+  .nav-row { display: grid !important; grid-template-columns: 1fr !important; gap: 9px !important; }
+  .nav-row a, .nav-row a.nav-control { width: 100% !important; }
+  .question, .card, .xp-topic, .xp-summary,
+  .xp-response, .xp-skill-practice, .xp-video-task {
+    padding: 12px !important;
+  }
+  .xp-option, .option {
+    min-height: 46px !important;
+    padding: 11px 12px !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+  .audio-dock {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 7px !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    padding: 10px !important;
+    transform: none !important;
+    max-height: 42svh;
+    overflow-y: auto;
+  }
+  .audio-dock > div:last-child { justify-content: space-between; }
+  #portal { margin: 8px !important; }
+  #courseFrame {
+    height: calc(100vh - 94px) !important;
+    min-height: 520px !important;
+    border-radius: 9px !important;
+  }
+  @supports (height: 100svh) {
+    #courseFrame {
+      height: calc(100svh - 94px) !important;
+      min-height: min(620px, calc(100svh - 94px)) !important;
+    }
+  }
+  @supports (height: 100dvh) {
+    #courseFrame { height: calc(100dvh - 94px) !important; }
+  }
+}
+
+/* Safari/iPadOS compatibility and safe areas. */
+@supports (-webkit-touch-callout: none) {
+  html { -webkit-text-size-adjust: 100%; }
+  input, textarea, select { font-size: 16px !important; }
+  .sidebar, .caption-transcript-body, .resource-group-body {
+    -webkit-overflow-scrolling: touch;
+  }
+  .audio-dock {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+}
+@media (hover: none) and (pointer: coarse) {
+  button, .btn, .option, .xp-option, .side-link, summary, .nav-control {
+    min-height: 44px !important;
+  }
+  .unit-card:hover, .nav-row a:hover { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* Global override for all runtime-injected practice panels and labels. */
+body.dark .xp-summary,
+body.dark .xp-topic,
+body.dark .xp-transcript,
+body.dark .xp-response,
+body.dark .xp-skill-practice,
+body.dark .xp-video-task,
+body.dark .xp-audio-task,
+body.dark .xp-followups,
+body.dark .xp-passage {
+  background-color: #1b293a !important;
+  color: #e8edf5 !important;
+  border-color: #43566f !important;
+}
+body.dark .xp-summary strong,
+body.dark .xp-topic-title,
+body.dark .xp-question,
+body.dark .xp-audio-task summary,
+body.dark .xp-transcript summary {
+  color: #f0f5fc !important;
+}
+body.dark .xp-summary span,
+body.dark .xp-summary small,
+body.dark .xp-response p,
+body.dark .xp-skill-practice p,
+body.dark .xp-video-task p,
+body.dark .xp-wordcount,
+body.dark .xp-checklist {
+  color: #c0ccdc !important;
+}
+body.dark .xp-textarea,
+body.dark textarea[data-xp-save],
+body.dark input,
+body.dark select {
+  background: #152131 !important;
+  color: #edf3fb !important;
+  border-color: #465a73 !important;
+  -webkit-text-fill-color: #edf3fb !important;
+}
