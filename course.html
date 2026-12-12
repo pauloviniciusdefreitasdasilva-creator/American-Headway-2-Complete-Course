@@ -153,11 +153,38 @@ button{cursor:pointer}
 @media(max-width:760px){.layout{display:block}.sidebar{position:relative;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:10px;display:flex;overflow-x:auto;gap:6px}.side-label{display:none}.side-link{white-space:nowrap;margin:0;padding:8px 10px}.main{padding:16px}.grid,.grid.three,.grammar-grid,.resource-grid{grid-template-columns:1fr}.hero{border-radius:14px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-top{display:block}.completion-panel{margin-top:12px}.options{grid-template-columns:1fr}.vocab-list{grid-template-columns:1fr}.audio-dock{grid-template-columns:1fr;gap:6px;bottom:5px}.audio-dock span{display:none}.audio-dock audio{height:32px}}
 @media print{body{background:#fff}.topbar,.sidebar,.btn,.btn-row,.audio-dock,.no-print{display:none!important}.layout{display:block;min-height:0}.main{padding:0}.hero{background:#fff;color:#000;box-shadow:none;padding:12px 0;border-bottom:2px solid #333}.hero p{color:#333}.card,.question{break-inside:avoid;box-shadow:none}.section{break-inside:avoid}.video-player{display:none!important}}
 
+
+/* Accessible dark theme */
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:7px 11px;background:transparent;color:#fff;font-weight:750;font-size:.78rem;cursor:pointer}
+.theme-toggle:hover{background:rgba(255,255,255,.12)}
+body.dark{--ink:#e8edf5;--muted:#aab6c7;--paper:#202a39;--bg:#111824;--navy:#a9c7f0;--navy2:#d4e4fa;--teal:#80c9bd;--teal-pale:#1e393a;--line:#354255;--gold:#d9b86c;--good:#183b2b;--bad:#492925;--shadow:0 12px 36px rgba(0,0,0,.28);color-scheme:dark}
+body.dark .sidebar{background:#182231;border-color:var(--line)}
+body.dark .side-link{color:#dce5f1}
+body.dark .side-link:hover,body.dark .side-link.active{background:#2a3a50;color:#fff}
+body.dark .card,body.dark .question,body.dark .resource-group,body.dark .resource-group-body,body.dark .xp-response,body.dark .xp-skill-practice,body.dark .xp-video-task{background:#202a39;border-color:#354255;color:#e8edf5}
+body.dark .resource-group>summary{background:#263346;color:#e8edf5}
+body.dark .option,body.dark .xp-option,body.dark .searchbox,body.dark .note-area,body.dark .xp-textarea,body.dark input,body.dark textarea,body.dark select{background:#172130;color:#e8edf5;border-color:#46566d}
+body.dark .ex,body.dark .skill,body.dark .xp-passage{background:#302b20;color:#f0e5cc;border-color:#8b7442}
+body.dark .tip,body.dark .callout,body.dark .xp-followups{background:#1e393a;color:#d8efeb;border-color:#365c59}
+body.dark .notice{background:#3a321e;color:#f5e8c5;border-color:#66562c}
+body.dark .pill-dark{background:#344258;color:#e0e9f5}
+body.dark .progress-wrap{background:#354255}
+body.dark .xp-topic,body.dark .xp-transcript,body.dark .xp-audio-task{background:#1a2534;border-color:#354255}
+body.dark .caption-tools{background:#1c3436;border-color:#365c59}
+body.dark .caption-select{background:#172130;color:#e8edf5;border-color:#46566d}
+body.dark .caption-transcript{background:#202a39;border-color:#354255}
+body.dark .caption-entry{border-color:#354255}
+body.dark .auto-caption-line{background:rgba(0,0,0,.9)}
+body.dark .empty-state{border-color:#46566d;color:#aab6c7}
+body.dark .video-frame,body.dark .video-player{background:#080d14}
+body.dark a{color:#a9c7f0}
+body.dark a:hover{color:#80c9bd}
+@media(prefers-reduced-motion:no-preference){.theme-toggle{transition:background .15s ease,border-color .15s ease}}
 </style>
 <script src="./config.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="brand">AH / 02</div><div class="context">THIRD EDITION · PRE-INTERMEDIATE</div><a href="#home">Course home</a></header>
+<header class="topbar"><div class="brand">AH / 02</div><div class="context">THIRD EDITION · PRE-INTERMEDIATE</div><div style="display:flex;align-items:center;gap:12px"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Activate dark mode">☾ <span>Dark mode</span></button><a href="#home">Course home</a></div></header>
 <div class="layout">
 <aside class="sidebar" id="app-sidebar"><nav id="side-content"></nav></aside>
 <main class="main" id="home-view"></main>
@@ -1283,4 +1310,11 @@ document.querySelectorAll('[data-xp-save]').forEach(updateWordCount);
 })();
 
 </script>
-</body></html>
+<script>
+(function(){
+ const key='ah2_theme',button=document.getElementById('theme-toggle');if(!button)return;
+ function applyTheme(theme){const dark=theme==='dark';document.body.classList.toggle('dark',dark);button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Activate light mode':'Activate dark mode');button.innerHTML=dark?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';}
+ let saved='light';try{saved=localStorage.getItem(key)||'light';}catch(e){}applyTheme(saved);
+ button.addEventListener('click',function(){const next=document.body.classList.contains('dark')?'light':'dark';applyTheme(next);try{localStorage.setItem(key,next);}catch(e){}});
+})();
+</script></body></html>
