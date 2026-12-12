@@ -7,7 +7,7 @@
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202938;background:#f4f2ed}*{box-sizing:border-box}body{margin:0}header{background:#203c68;color:white;padding:18px 22px}main{max-width:820px;margin:28px auto;padding:0 16px}.panel{background:white;border:1px solid #e5e1da;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 8px 28px #172b4810}h1{font-size:1.15rem;margin:0}h2{margin:0 0 10px;font-size:1.2rem}p{line-height:1.55}.muted{color:#657181;font-size:.92rem}label{display:block;font-weight:650;margin:14px 0 7px}input{width:100%;padding:12px;border:1px solid #ccd3dc;border-radius:9px;font:inherit}button{border:0;border-radius:9px;padding:12px 16px;background:#203c68;color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.status{white-space:pre-wrap;line-height:1.5;font-size:.9rem;margin-top:14px}.progress{height:10px;background:#e8edf3;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#287b58;transition:width .2s}.small{font-size:.82rem;color:#657181}.filebox{border:1px dashed #9aa8ba;border-radius:12px;padding:16px;background:#fafbfd}.good{color:#176b45}.bad{color:#a52d2d}
 </style></head>
-<body><header><h1>American Headway 2 · Administração de mídia</h1></header>
+<body><header><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h1>American Headway 2 · Administração de mídia</h1><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">☾ <span>Dark mode</span></button></div></header>
 <main>
 <section id="login" class="panel"><h2>Acesso administrativo</h2><p class="muted">Entre com a conta autorizada para enviar os arquivos de áudio e vídeo do curso.</p>
 <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" value="pauloviniciusdefreitasdasilva@gmail.com">
@@ -34,4 +34,7 @@ $('upload').disabled=true;$('files').disabled=true;$('uploadStatus').textContent
 $('uploadStatus').textContent='Concluído: '+ok+' enviados com sucesso de '+chosen.length+'.'+(errors.length?'\n\nArquivos que precisam de atenção:\n'+errors.join('\n'):'\nTodos os arquivos selecionados foram enviados.');$('uploadStatus').className='status '+(errors.length?'bad':'good');$('files').disabled=false;$('upload').disabled=false;};
 sb.auth.getSession().then(({data})=>{if(data.session)setUser(data.session.user);});sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){$('recoveryPanel').classList.remove('hidden');$('login').classList.add('hidden');$('uploadPanel').classList.add('hidden');}else if(!session){setUser(null);$('recoveryPanel').classList.add('hidden');}});
 })();
-</script></body></html>
+</script>
+<link rel="stylesheet" href="./theme.css?v=shared-dark-20261211-01">
+<script src="./theme.js?v=shared-dark-20261211-01"></script>
+</body></html>
