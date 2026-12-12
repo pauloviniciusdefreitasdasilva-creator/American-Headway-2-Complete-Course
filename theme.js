@@ -6,6 +6,8 @@
     const dark=theme==='dark';
     document.body.classList.toggle('dark',dark);
     document.documentElement.dataset.theme=dark?'dark':'light';
+    const themeMeta=document.querySelector('meta[name="theme-color"]');
+    if(themeMeta) themeMeta.setAttribute('content',dark?'#111824':'#203c68');
     buttons().forEach(button=>{
       button.setAttribute('aria-pressed',String(dark));
       button.setAttribute('aria-label',dark?'Activate light mode':'Activate dark mode');
