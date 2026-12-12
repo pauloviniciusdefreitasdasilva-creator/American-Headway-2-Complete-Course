@@ -233,6 +233,71 @@ body.dark .video-frame,body.dark .video-player{background:#080d14}
 body.dark a{color:#a9c7f0}
 body.dark a:hover{color:#80c9bd}
 @media(prefers-reduced-motion:no-preference){.theme-toggle{transition:background .15s ease,border-color .15s ease}}
+
+/* Lesson navigation controls: keep Previous at the left and Next at the right. */
+#lesson .nav-row {
+  display:flex !important;
+  width:100% !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  margin:22px 0 14px !important;
+  flex-wrap:nowrap !important;
+}
+#lesson .nav-row > a.nav-control {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  min-width:158px !important;
+  min-height:44px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:10px 16px !important;
+  border:1px solid #cbd5e1 !important;
+  border-radius:10px !important;
+  background:#fff !important;
+  color:#203c68 !important;
+  -webkit-text-fill-color:#203c68 !important;
+  font-size:.9rem !important;
+  font-weight:750 !important;
+  line-height:1.25 !important;
+  text-decoration:none !important;
+  box-shadow:0 2px 7px rgba(20,35,55,.08) !important;
+}
+#lesson .nav-row > a.nav-control:hover {
+  background:#edf3fa !important;
+  border-color:#8fa8c5 !important;
+  transform:translateY(-1px);
+}
+body.dark #lesson .nav-row > a.nav-control {
+  background:#263d59 !important;
+  border-color:#54708f !important;
+  color:#f4f7fc !important;
+  -webkit-text-fill-color:#f4f7fc !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.22) !important;
+}
+body.dark #lesson .nav-row > a.nav-control.next {
+  background:#315f91 !important;
+  border-color:#628db8 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+body.dark #lesson .nav-row > a.nav-control:hover {
+  background:#344f70 !important;
+  border-color:#86a4c7 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+body.dark #lesson .nav-row > a.nav-control.next:hover {
+  background:#3d73aa !important;
+}
+@media(max-width:600px) {
+  #lesson .nav-row {
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:9px !important;
+  }
+  #lesson .nav-row > a.nav-control { width:100% !important; }
+}
 </style>
 <script src="./config.js"></script>
 </head>
@@ -392,7 +457,7 @@ function renderUnit(id){
       <div class="callout" style="margin-top:12px">Student's Book recordings for this unit are in <strong>${CD_INFO[Math.ceil(id/4)]}</strong>. Open the <a href="#resources">media library</a> to browse them by track number.</div>
     </section>
     <section class="section"><div class="section-head"><div><h2>My study notes</h2><p>Your notes are saved locally in this browser.</p></div></div><textarea class="note-area" data-note="${id}" placeholder="Write new words, questions, corrections or examples from Unit ${id}...">${esc(notes[id]||'')}</textarea></section>
-    <div class="nav-row"><a href="${id>1?'#unit-'+(id-1):'#home'}">← ${id>1?'Previous unit':'Course home'}</a><a href="${id<12?'#unit-'+(id+1):'#resources'}">${id<12?'Next unit →':'Open resources →'}</a></div>
+    <div class="nav-row"><a class="nav-control previous" href="${id>1?'#unit-'+(id-1):'#home'}">← ${id>1?'Previous unit':'Course home'}</a><a class="nav-control next" href="${id<12?'#unit-'+(id+1):'#resources'}">${id<12?'Next unit →':'Open resources →'}</a></div>
     <div class="foot">American Headway 2 · Unit ${id} · Student's Book p. ${u.page} · Original study companion content.</div>`;
 }
 function route(){
