@@ -154,6 +154,35 @@ button{cursor:pointer}
 @media print{body{background:#fff}.topbar,.sidebar,.btn,.btn-row,.audio-dock,.no-print{display:none!important}.layout{display:block;min-height:0}.main{padding:0}.hero{background:#fff;color:#000;box-shadow:none;padding:12px 0;border-bottom:2px solid #333}.hero p{color:#333}.card,.question{break-inside:avoid;box-shadow:none}.section{break-inside:avoid}.video-player{display:none!important}}
 
 
+
+/* Dark theme refinements: preserve contrast for controls and navigation */
+body.dark .topbar{background:#0b1422;color:#f4f7fb}
+body.dark .topbar .context{color:#c6d2e2}
+body.dark .topbar a{color:#f4f7fb}
+body.dark .btn{background:#34445c;color:#f4f7fb}
+body.dark .btn:hover{background:#435873;color:#fff}
+body.dark .btn.primary{background:#355b89;color:#fff}
+body.dark .btn.primary:hover{background:#426fa5}
+body.dark .btn.teal{background:#276c66;color:#fff}
+body.dark .btn.outline{background:transparent;color:#e8edf5;border-color:#53647a}
+body.dark .unit-number{background:#2a3a50;color:#e8edf5}
+body.dark .badge{background:#244844;color:#c8eee8}
+body.dark .complete-btn.done{background:#183b2b;color:#c9f1d5;border-color:#326b49}
+body.dark .feedback.good{background:#183b2b;color:#c9f1d5}
+body.dark .feedback.bad{background:#492925;color:#ffd6cf}
+body.dark .option.correct{background:#183b2b;color:#c9f1d5;border-color:#326b49}
+body.dark .option.wrong{background:#492925;color:#ffd6cf;border-color:#865047}
+body.dark .option:hover{background:#29384b;border-color:#60758f}
+body.dark .ex strong,body.dark .skill b{color:#f0d18b}
+body.dark .caption-transcript summary{color:#d4e4fa}
+body.dark .vocab-item,body.dark .phrase,body.dark .workbook-task,body.dark .track-row{border-color:#354255}
+body.dark .vocab-item span,body.dark .phrase span{color:#aab6c7}
+body.dark .searchbox::placeholder,body.dark textarea::placeholder,body.dark input::placeholder{color:#91a0b4}
+body.dark .audio-dock select{background:#172130;color:#e8edf5;border-color:#46566d}
+body.dark .audio-dock button{color:#fff}
+body.dark .hero{color:#fff}
+@media(max-width:760px){body.dark .sidebar{background:#182231}}
+
 /* Accessible dark theme */
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:7px 11px;background:transparent;color:#fff;font-weight:750;font-size:.78rem;cursor:pointer}
 .theme-toggle:hover{background:rgba(255,255,255,.12)}
